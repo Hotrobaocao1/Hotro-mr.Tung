@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HỖ TRỢ KẾ TOÁN</title>
+    <!-- Font Awesome Icons -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <!-- Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Dòng chữ chạy chậm dưới header */
+        .marquee-bar { overflow: hidden; white-space: nowrap; width: 100%; min-width: 0; flex-shrink: 0; }
+        .marquee-track {
+            display: inline-flex;
+            width: max-content;
+            animation: marquee-scroll 60s linear infinite;
+            animation-play-state: running;
+            will-change: transform;
+        }
+        .marquee-item { padding-right: 4rem; }
+        @keyframes marquee-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track { animation-duration: 180s; }
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-table {
+                display: table !important;
+                width: 100% !important;
+            }
+            .print-card-view {
+                display: none !important;
+            }
+            body {
+                background: white;
+            }
+        }
+    </style>
+    <style>
+        /* Header phối màu hồng nhạt (C1) */
+        .hdr-c1 { background: #FAF0EF; border-color: #1E3A8A; }
+        .hdr-c1-logo { background: #1E3A8A; border: 1px solid #1E3A8A; }
+        .hdr-c1-title { color: #1E3A8A; }
+        .hdr-btn { background: #FFFFFF !important; color: #1E3A8A !important; border: 1px solid #E3CFCC !important; }
+        .hdr-btn:hover { background: #EEF3FC !important; border-color: #C9D7F0 !important; }
+        .hdr-btn-primary { background: #CD7A59 !important; color: #FFFFFF !important; border: 1px solid #CD7A59 !important; }
+        .hdr-btn-primary:hover { background: #B96949 !important; border-color: #B96949 !important; }
+    </style>
+    <style>
+        /* Standalone styles for the retained layout (no Tailwind runtime). */
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: #1e293b; -webkit-font-smoothing: antialiased; }
+        header.hdr-c1 { border-bottom: 4px solid #1e3a8a; box-shadow: 0 4px 6px -1px rgb(0 0 0 / .1); position: relative; }
+        header > div { max-width: 1280px; margin: 0 auto; padding: 20px 16px; }
+        header > div > div { display: flex; align-items: center; }
+        header > div > div > div { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+        .hdr-c1-logo { width: 48px; height: 48px; padding: 10px; border-radius: 16px; box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / .05); display: flex; align-items: center; justify-content: center; color: #facc15; font-size: 24px; flex-shrink: 0; }
+        h1.hdr-c1-title { font-size: 20px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3333; margin: 0; }
+        header h1 + div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+        header h1 + div > span { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; background: #fff; color: #b45309; border: 1px solid #fcd34d; line-height: 16px; }
+        header a { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; text-decoration: none; line-height: 16px; }
+        header a:hover { color: #dc2626; }
+        .text-amber-500 { color: #f59e0b; }
+        .text-emerald-600 { color: #059669; }
+        .text-red-700 { color: #b91c1c; }
+        .marquee-bar { background: #fffbeb; border-bottom: 1px solid #fcd34d; color: #1e3a8a; font-size: 14px; line-height: 20px; font-weight: 600; padding: 10px 0; }
+        .marquee-item i, .marquee-item svg { margin-right: 6px; }
+        .fa-solid:empty::before { display: inline-block; font-style: normal; }
+        .fa-landmark-flag:empty::before { content: "🏛"; }
+        .fa-certificate:empty::before { content: "✹"; }
+        .fa-phone-volume:empty::before { content: "☎"; }
+        main { flex: 1; }
+        @media (min-width: 640px) { header > div { padding-inline: 24px; } h1.hdr-c1-title { font-size: 24px; } }
+        @media (min-width: 1024px) { header > div { padding-inline: 32px; } }
+    </style>
+
+    <style>
+      [hidden] { display: none !important; }
+      header.hdr-c1 { z-index: 2; }
+      header > div > div { justify-content: space-between; gap: 20px; }
+      .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+      .header-actions .quick-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 10px 15px; font: 500 14px/20px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px #0000000d; text-decoration: none; transition: background .15s, box-shadow .15s; }
+      .header-actions .hdr-btn-primary, .header-actions .facebook { font-weight: 700; }
+      .header-actions .facebook { border: 1px solid #1877f2; background: #1877f2; color: #fff; padding-inline: 12px; }
+      .header-actions .facebook:hover { background: #1265d1; color: #fff; }
+      .header-actions .orange { color: #f97316; } .header-actions .yellow { color: #fde047; }
+      .header-actions .chevron { font-size: 10px; transition: transform .2s; }
+      .header-actions [aria-expanded="true"] .chevron { transform: rotate(180deg); }
+      .product-wrap { position: relative; }
+      .product-menu { position: absolute; z-index: 5; right: 0; top: calc(100% + 8px); width: 288px; max-width: calc(100vw - 32px); overflow: hidden; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 16px 32px #1e293b30; }
+      .product-menu button { display: flex; gap: 12px; align-items: center; width: 100%; border: 0; padding: 12px 16px; font: 500 14px/20px 'Inter', sans-serif; color: #1e293b; text-align: left; background: white; cursor: pointer; }
+      .product-menu button + button { border-top: 1px solid #f1f5f9; }
+      .product-menu button:hover { background: #eff6ff; }
+      .product-menu i, .product-menu svg { width: 20px; text-align: center; flex-shrink: 0; }
+      .text-blue-600, .text-sky-600 { color: #2563eb; } .text-rose-500 { color: #f43f5e; } .text-violet-600 { color: #7c3aed; }
+      .fa-comments:empty::before { content: "💬"; } .fa-bag-shopping:empty::before { content: "▣"; } .fa-chevron-down:empty::before { content: "⌄"; } .fa-globe:empty::before { content: "🌐"; } .fa-facebook-f:empty::before { content: "f"; font-style: normal; font-weight: 800; }
+      .product-menu i:empty::before, .service-icon i:empty::before { content: "◆"; }
+      .service-dialog { padding: 0; border: 1px solid #e2e8f0; border-radius: 16px; width: min(1000px, calc(100% - 32px)); max-height: 90vh; box-shadow: 0 18px 50px #0004; color: #1e293b; }
+      .service-dialog::backdrop { background: #0f172a99; }
+      .dialog-top { padding: 16px 22px; background: linear-gradient(90deg,#b91c1c,#991b1b); color: white; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 2px solid #facc15; }
+      .dialog-top h2 { font-size: 18px; margin: 0 0 4px; } .dialog-top p { font-size: 12px; margin: 0; }
+      .dialog-close { border: 0; background: transparent; color: white; font-size: 26px; cursor: pointer; }
+      .service-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; padding: 20px; background: #f8fafc; }
+      .service-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 16px 12px; min-height: 205px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; }
+      .service-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #bfdbfe; border-radius: 12px; color: #1d4ed8; background: #eff6ff; font-size: 22px; }
+      .service-card strong { font-size: 14px; line-height: 1.4; } .service-card small { font-size: 11px; color: #64748b; }
+      .service-card a { margin-top: auto; width: 100%; background: #2563eb; color: white; border-radius: 8px; padding: 8px; text-decoration: none; font-size: 12px; font-weight: 600; }
+      .service-card a:hover { background: #1d4ed8; }
+      .dialog-bottom { padding: 12px 20px; text-align: right; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+      .dialog-bottom button { padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; color: #334155; cursor: pointer; }
+      .product-toast { position: fixed; z-index: 10; right: 16px; bottom: 16px; max-width: calc(100% - 32px); border: 1px solid #bfdbfe; background: #fff; padding: 16px 20px; border-radius: 12px; box-shadow: 0 10px 30px #1e293b30; font-size: 14px; }
+      .product-toast a { color: #1d4ed8; font-weight: 700; }
+      .product-toast button { margin-left: 12px; border: none; background: transparent; cursor: pointer; font-size: 18px; }
+      @media (max-width: 1060px) {
+        header > div > div { flex-wrap: wrap; }
+        .header-actions { width: 100%; justify-content: flex-end; }
+        header > div > div > div { flex: 1 1 100%; }
+      }
+      @media (max-width: 650px) {
+        .header-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .header-actions .quick-action { width: 100%; white-space: normal; font-size: 12px; padding: 9px 6px; text-align: center; gap: 5px; height: 100%; }
+        .product-menu { right: 0; }
+        .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 12px; }
+      }
+      @media (max-width: 430px) { .service-grid { grid-template-columns: 1fr; } }
+    </style>
+
+    <style>
+      .header-actions .tax-logo { display: inline-flex; position: relative; align-items: center; justify-content: center; flex-shrink: 0; width: 22px; height: 22px; overflow: hidden; }
+      .header-actions .tax-logo img { display: block; max-width: none; width: 36px; height: 32px; object-fit: contain; }
+      @media (min-width: 1061px) {
+        header > div { max-width: 1440px; }
+        .header-actions { gap: 8px; }
+        .header-actions .quick-action { padding-inline: 12px; }
+        header > div > div { gap: 12px; flex-wrap: wrap; }
+        .header-actions { max-width: 100%; }
+      }
+      @media (min-width: 1061px) and (max-width: 1250px) {
+        header > div > div > div { flex: 1 1 100%; }
+        .header-actions { width: 100%; }
+      }
+    </style>
+
+    <style>
+      /* Fixed identity column and independent right-side folder area. */
+      header > div { max-width: 1440px; }
+      header .header-layout { display: grid; grid-template-columns: 310px minmax(0,1fr); align-items: start; gap: 20px; }
+      header .header-layout > .header-identity { display: flex; width: 310px; min-width: 0; flex: none; gap: 16px; align-items: center; align-self: start; }
+      .header-identity h1 { white-space: nowrap; }
+      .header-identity h1 + div { flex-direction: column; align-items: flex-start; gap: 6px; }
+      header .header-layout > .header-panel { display: flex; flex-direction: column; align-items: stretch; min-width: 0; width: 100%; max-width: 925px; justify-self: end; gap: 8px; }
+      .header-panel .header-actions { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,1.07fr) minmax(0,.65fr) minmax(0,1.08fr); width: 100%; gap: 8px; align-items: stretch; }
+      .header-panel .quick-action { min-width: 0; width: 100%; min-height: 42px; height: 100%; padding: 9px 8px; text-align: center; white-space: normal; line-height: 20px; overflow-wrap: anywhere; }
+      .header-panel .quick-action i, .header-panel .quick-action svg { flex-shrink: 0; }
+      .header-panel .product-wrap { min-width: 0; }
+      .header-panel .folder-action { color: #1e3a8a; font-weight: 500; }
+      .fa-folder-open:empty::before { content: "📂"; font-style: normal; }
+      .folder-dialog { width: min(500px, calc(100% - 32px)); }
+      .folder-dialog .dialog-top { background: #1e3a8a; border-bottom: 0; }
+      .folder-content { padding: 32px 20px; text-align: center; color: #64748b; font-size: 14px; }
+      @media (max-width: 1250px) {
+        header .header-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
+        header .header-layout > .header-panel { justify-self: stretch; max-width: none; }
+      }
+      @media (max-width: 800px) {
+        .header-panel .header-actions { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      }
+      @media (max-width: 650px) {
+        header .header-layout > .header-identity { width: min(310px,100%); }
+        .header-panel .header-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .header-panel .quick-action { font-size: 12px; padding: 8px 6px; }
+      }
+      @media (max-width: 320px) { .header-identity h1 { white-space: normal; } }
+    </style>
+    <style>
+      .htkk-logo { display: inline-flex; flex: 0 0 24px; align-items: flex-start; width: 24px; height: 22px; overflow: hidden; border-radius: 3px; }
+      .htkk-logo img { display: block; width: 24px; height: auto; max-width: none; }
+    </style>
+<style>
+ .account-access{margin-top:8px;display:flex;justify-content:flex-end}
+ .account-access button{font:600 12px/18px Inter,sans-serif;padding:6px 12px;border-radius:8px;cursor:pointer}
+ .auth-dialog{width:min(450px,calc(100% - 32px));}
+ .auth-inner{padding:22px;background:white;}
+ .auth-form{display:flex;flex-direction:column;gap:12px;font-size:14px;}
+ .auth-form label{font-weight:600;display:flex;flex-direction:column;gap:5px}
+ .auth-form input:not([type=checkbox]){padding:10px;border:1px solid #cbd5e1;border-radius:8px;width:100%;font:inherit;font-weight:400}
+ .auth-form .auth-consent{flex-direction:row;align-items:flex-start;font-size:12px;font-weight:400}
+ .auth-form button,.auth-links button{cursor:pointer;font:600 14px Inter,sans-serif;}
+ .auth-submit{padding:12px;border:0;border-radius:9px;color:white;background:#1e3a8a}
+ .auth-submit:disabled{opacity:.5;cursor:wait}
+ .auth-links{display:flex;justify-content:space-between;gap:8px;}
+ .auth-links button,.auth-back{border:0;background:transparent;color:#1d4ed8;padding:8px 0;text-align:center}
+ .auth-notice{margin:0 0 14px;padding:10px;border:1px solid #fecaca;border-radius:8px;background:#fff1f2;color:#991b1b;font-size:13px}
+ .auth-notice.success{background:#ecfdf5;border-color:#a7f3d0;color:#166534}
+ .auth-hint{font-size:12px;line-height:1.5;color:#64748b;margin:0}
+ .private-resource-list{display:grid;gap:10px;text-align:left}
+ .private-resource{border:1px solid #e2e8f0;border-radius:10px;padding:14px;background:white;color:#1e293b}
+ .private-resource p{font-size:13px;line-height:1.5;color:#64748b}
+ .private-resource a{display:inline-block;margin-top:6px;background:#2563eb;padding:8px 12px;border-radius:8px;font-size:13px;color:white;text-decoration:none}
+ .folder-dialog{width:min(760px,calc(100% - 32px))}
+ .auth-dialog{width:min(450px,calc(100% - 32px))}
+</style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+
+    <!-- Header phong cách Cổng dịch vụ công Quốc gia -->
+    <header class="hdr-c1 text-slate-800 shadow-md relative border-b-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 header-layout">
+                <div class="flex items-center space-x-4 md:flex-1 min-w-0 header-identity">
+                    <div class="w-13 h-13 p-2.5 hdr-c1-logo rounded-2xl shadow-inner flex items-center justify-center text-yellow-400 text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-landmark-flag"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold hdr-c1-title tracking-tight">
+                            HỖ TRỢ KẾ TOÁN
+                        </h1>
+                        <div class="mt-1 flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-amber-700 border border-amber-300">
+                                <i class="fa-solid fa-certificate text-amber-500"></i>
+                                Đức Tùng CKS - HĐĐT
+                            </span>
+                            <a href="tel:0904594883" class="inline-flex items-center gap-1 text-xs font-bold hdr-c1-title hover:text-red-600 transition-colors">
+                                <i class="fa-solid fa-phone-volume text-emerald-600"></i>
+                                Hotline: 0904 594 883
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-panel">
+                <nav class="header-actions" aria-label="Liên kết hỗ trợ">
+                    <a class="quick-action hdr-btn tax-action" href="https://dichvucong.gdt.gov.vn/tthc/login" target="_blank" rel="noopener noreferrer"><span class="tax-logo"><img src="data:image/webp;base64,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" alt="" width="36" height="32"></span><span>Dịch vụ công - Thuế</span></a>
+                    <button class="quick-action hdr-btn-primary" id="dvcButton" type="button"><i class="fa-solid fa-globe yellow" aria-hidden="true"></i><span>Dịch vụ công quốc gia</span></button>
+                    <div class="product-wrap" id="productWrap">
+                        <button class="quick-action hdr-btn" id="productButton" type="button" aria-expanded="false" aria-controls="productMenu"><i class="fa-solid fa-bag-shopping orange" aria-hidden="true"></i><span>Sản phẩm dịch vụ</span><i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i></button>
+                        <div class="product-menu" id="productMenu" hidden>
+                            <button type="button" data-product="Chữ kí số"><i class="fa-solid fa-signature text-blue-600" aria-hidden="true"></i><span>Chữ kí số</span></button>
+                            <button type="button" data-product="Hóa đơn điện tử"><i class="fa-solid fa-file-invoice text-emerald-600" aria-hidden="true"></i><span>Hóa đơn điện tử</span></button>
+                            <button type="button" data-product="Phần mềm bảo hiểm xã hội"><i class="fa-solid fa-shield-heart text-rose-500" aria-hidden="true"></i><span>Phần mềm bảo hiểm xã hội</span></button>
+                            <button type="button" data-product="PM Tải đầu ra đầu vào"><i class="fa-solid fa-cloud-arrow-down text-sky-600" aria-hidden="true"></i><span>PM Tải đầu ra đầu vào</span></button>
+                            <button type="button" data-product="Chứng từ khấu trừ thuế TNCN"><i class="fa-solid fa-receipt text-amber-500" aria-hidden="true"></i><span>Chứng từ khấu trừ thuế TNCN</span></button>
+                            <button type="button" data-product="PM kế toán"><i class="fa-solid fa-calculator text-violet-600" aria-hidden="true"></i><span>PM kế toán</span></button>
+                        </div>
+                    </div>
+                    <a class="quick-action facebook" href="https://www.facebook.com/groups/1777162566911282" target="_self"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+                    <a class="quick-action hdr-btn" href="https://zalo.me/g/1eahrfloxz66ohutpvlm" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Tham gia nhóm Zalo</span></a>
+                </nav>
+                <nav class="header-actions folder-actions" aria-label="Thư mục hỗ trợ">
+                    <button class="quick-action hdr-btn folder-action" type="button" data-folder="Hỗ trợ HTKK"><span class="htkk-logo" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" width="24" height="31"></span><span>Hỗ trợ HTKK</span></button>
+                    <button class="quick-action hdr-btn folder-action" type="button" data-folder="Bảo hiểm xã hội"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>Bảo hiểm xã hội</span></button>
+                    <button class="quick-action hdr-btn folder-action" type="button" data-folder="Hải Quan"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>Hải Quan</span></button>
+                    <button class="quick-action hdr-btn folder-action" type="button" data-folder="Đấu Thầu"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>Đấu Thầu</span></button>
+                    <button class="quick-action hdr-btn folder-action" type="button" data-folder="Thư mục 5"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>Thư mục 5</span></button>
+                </nav>
+                <div class="account-access"><button class="hdr-btn" type="button" id="accountButton">Đăng nhập / Đăng ký</button></div>
+                </div>
+
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Dòng chữ chạy: giới thiệu dịch vụ -->
+    <div class="marquee-bar no-print bg-amber-50 border-b border-amber-300 text-blue-900 text-sm font-semibold py-2.5" aria-label="Đức Tùng CKS - HĐĐT: Cung cấp/gia hạn chữ ký số, hóa đơn điện tử, bảo hiểm xã hội, phần mềm tải hóa đơn đầu ra đầu vào, phần mềm kế toán, chứng từ khấu trừ TNCN">
+        <div class="marquee-track" aria-hidden="true">
+            <span class="marquee-item"><i class="fa-solid fa-certificate text-amber-500 mr-1.5"></i><strong class="text-red-700">Đức Tùng CKS - HĐĐT:</strong> Cung cấp/gia hạn chữ ký số - hóa đơn điện tử - bảo hiểm xã hội - Phần mềm tải hóa đơn đầu ra, đầu vào - PM kế toán - Chứng từ khấu trừ TNCN</span>
+            <span class="marquee-item"><i class="fa-solid fa-certificate text-amber-500 mr-1.5"></i><strong class="text-red-700">Đức Tùng CKS - HĐĐT:</strong> Cung cấp/gia hạn chữ ký số - hóa đơn điện tử - bảo hiểm xã hội - Phần mềm tải hóa đơn đầu ra, đầu vào - PM kế toán - Chứng từ khấu trừ TNCN</span>
+            <span class="marquee-item"><i class="fa-solid fa-certificate text-amber-500 mr-1.5"></i><strong class="text-red-700">Đức Tùng CKS - HĐĐT:</strong> Cung cấp/gia hạn chữ ký số - hóa đơn điện tử - bảo hiểm xã hội - Phần mềm tải hóa đơn đầu ra, đầu vào - PM kế toán - Chứng từ khấu trừ TNCN</span>
+            <span class="marquee-item"><i class="fa-solid fa-certificate text-amber-500 mr-1.5"></i><strong class="text-red-700">Đức Tùng CKS - HĐĐT:</strong> Cung cấp/gia hạn chữ ký số - hóa đơn điện tử - bảo hiểm xã hội - Phần mềm tải hóa đơn đầu ra, đầu vào - PM kế toán - Chứng từ khấu trừ TNCN</span>
+            <span class="marquee-item"><i class="fa-solid fa-certificate text-amber-500 mr-1.5"></i><strong class="text-red-700">Đức Tùng CKS - HĐĐT:</strong> Cung cấp/gia hạn chữ ký số - hóa đơn điện tử - bảo hiểm xã hội - Phần mềm tải hóa đơn đầu ra, đầu vào - PM kế toán - Chứng từ khấu trừ TNCN</span>
+            <span class="marquee-item"><i class="fa-solid fa-certificate text-amber-500 mr-1.5"></i><strong class="text-red-700">Đức Tùng CKS - HĐĐT:</strong> Cung cấp/gia hạn chữ ký số - hóa đơn điện tử - bảo hiểm xã hội - Phần mềm tải hóa đơn đầu ra, đầu vào - PM kế toán - Chứng từ khấu trừ TNCN</span>
+        </div>
+    </div>
+
+    <main></main>
+
+
+    
+    <div id="productToast" class="product-toast" hidden role="status"><strong id="toastProduct"></strong> — Liên hệ hotline <a href="tel:0904594883">0904 594 883</a> để được tư vấn. <button id="toastClose" type="button" aria-label="Đóng thông báo">×</button></div>
+    <script>
+      (() => {
+        const wrap = document.getElementById('productWrap');
+        const button = document.getElementById('productButton');
+        const menu = document.getElementById('productMenu');
+        const toast = document.getElementById('productToast');
+        function closeMenu() { menu.hidden = true; button.setAttribute('aria-expanded','false'); }
+        button.addEventListener('click', () => { menu.hidden = !menu.hidden; button.setAttribute('aria-expanded', String(!menu.hidden)); });
+        document.addEventListener('click', e => { if (!wrap.contains(e.target)) closeMenu(); });
+        document.addEventListener('keydown', e => { if(e.key === 'Escape' && !menu.hidden) { closeMenu(); button.focus(); } });
+        menu.querySelectorAll('[data-product]').forEach(item => item.addEventListener('click', () => {
+          document.getElementById('toastProduct').textContent = item.dataset.product;
+          closeMenu(); toast.hidden = false; button.focus();
+        }));
+        document.getElementById('toastClose').addEventListener('click', () => { toast.hidden = true; });
+      })();
+    </script>
+
+
+    <dialog class="service-dialog folder-dialog" id="folderDialog" aria-labelledby="folderTitle">
+        <div class="dialog-top"><h2 id="folderTitle"></h2><form method="dialog"><button class="dialog-close" type="submit" aria-label="Đóng">×</button></form></div>
+        <div class="folder-content" id="folderContent">Thư mục chưa có nội dung.</div>
+        <form method="dialog" class="dialog-bottom"><button type="submit">Đóng</button></form>
+    </dialog>
+    
+<dialog class="service-dialog folder-dialog auth-dialog" id="authDialog" aria-labelledby="authTitle">
+ <div class="dialog-top"><h2 id="authTitle">Đăng nhập tài khoản</h2><form method="dialog"><button class="dialog-close" aria-label="Đóng">×</button></form></div>
+ <div class="auth-inner">
+  <p id="authNotice" role="status" class="auth-notice" hidden></p>
+  <form id="loginForm" class="auth-form">
+   <label>Mã số thuế<input name="tax_id" required autocomplete="username" placeholder="Mã số thuế doanh nghiệp" maxlength="14" inputmode="numeric"></label>
+   <label>Mật khẩu<input name="password" type="password" required autocomplete="current-password" maxlength="128"></label>
+   <button class="auth-submit">Đăng nhập</button>
+   <div class="auth-links"><button type="button" data-auth-view="register">Đăng ký tài khoản</button><button type="button" data-auth-view="reset">Quên mật khẩu?</button></div>
+  </form>
+  <form id="registerForm" class="auth-form" hidden>
+   <label>Mã số thuế<input name="tax_id" required maxlength="14" inputmode="numeric" autocomplete="username"></label>
+   <label>Tên doanh nghiệp<input name="company" required maxlength="200" autocomplete="organization"></label>
+   <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+   <label>Số điện thoại<input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
+   <p class="auth-hint">Thông tin được lưu để quản lý tài khoản và gửi email kích hoạt, khôi phục mật khẩu. Không chia sẻ mật khẩu với người khác.</p>
+   <label class="auth-consent"><input name="consent" type="checkbox" required> Tôi đồng ý cung cấp thông tin để tạo và quản lý tài khoản.</label>
+   <button class="auth-submit">Đăng ký và nhận email kích hoạt</button><button class="auth-back" type="button" data-auth-view="login">Quay lại đăng nhập</button>
+  </form>
+  <form id="resetForm" class="auth-form" hidden>
+   <label>Mã số thuế<input name="tax_id" required maxlength="14" autocomplete="username"></label>
+   <p class="auth-hint">Đường dẫn đặt lại mật khẩu sẽ được gửi đến email đã đăng ký.</p>
+   <button class="auth-submit">Gửi hướng dẫn đặt lại mật khẩu</button><button class="auth-back" type="button" data-auth-view="login">Quay lại đăng nhập</button>
+  </form>
+  <form id="passwordForm" class="auth-form" hidden>
+   <label id="oldPasswordLabel" hidden>Mật khẩu hiện tại<input name="old_password" type="password" autocomplete="current-password" maxlength="128"></label>
+   <label>Mật khẩu mới<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+   <label>Nhập lại mật khẩu mới<input name="confirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+   <p class="auth-hint">Ít nhất 12 ký tự; nên dùng mật khẩu riêng cho website này.</p>
+   <button class="auth-submit">Lưu mật khẩu</button>
+  </form>
+  <div id="accountView" class="auth-form" hidden>
+   <strong id="accountCompany"></strong><span id="accountTax"></span>
+   <button class="auth-submit" id="changePassword" type="button">Đổi mật khẩu</button>
+   <button class="auth-back" id="logoutButton" type="button">Đăng xuất</button>
+  </div>
+ </div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const PROJECT_URL = 'DIEN_SUPABASE_URL';
+ const PUBLISHABLE_KEY = 'DIEN_SUPABASE_PUBLISHABLE_KEY';
+ const $ = id => document.getElementById(id);
+ const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(PROJECT_URL) && !PUBLISHABLE_KEY.startsWith('DIEN_') && !!window.supabase;
+ const client = configured ? window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}}) : null;
+ const authDialog=$('authDialog'), folderDialog=$('folderDialog');
+ const views={login:'loginForm',register:'registerForm',reset:'resetForm',password:'passwordForm',account:'accountView'};
+ const titles={login:'Đăng nhập tài khoản',register:'Đăng ký tài khoản',reset:'Quên mật khẩu',password:'Thiết lập / đổi mật khẩu',account:'Tài khoản doanh nghiệp'};
+ let profile=null, pending=null, passwordMode='change', generation=0;
+ const routeMode=new URLSearchParams(location.search).get('auth');
+ let needsPassword=routeMode==='setup'||routeMode==='recover';
+ const serviceKeys={'Hỗ trợ HTKK':'htkk','Bảo hiểm xã hội':'bhxh','Hải Quan':'hai-quan','Đấu Thầu':'dau-thau','Thư mục 5':'folder-5','Dịch vụ công quốc gia':'dvc'};
+ function notice(text,success=false){$('authNotice').hidden=!text;$('authNotice').textContent=text||'';$('authNotice').classList.toggle('success',success);}
+ function show(view,message=''){
+  Object.values(views).forEach(id=>$(id).hidden=id!==views[view]);
+  $('authTitle').textContent=titles[view];notice(message);
+  if(!authDialog.open)authDialog.showModal();
+  if(!configured)notice('Website chưa kết nối Supabase. Quản trị viên cần hoàn thành cấu hình trước khi sử dụng.');
+ }
+ function updateAccount(){
+  $('accountButton').textContent=profile?'Tài khoản: '+profile.tax_id:'Đăng nhập / Đăng ký';
+  $('accountCompany').textContent=profile?.company||'';$('accountTax').textContent=profile?'MST: '+profile.tax_id:'';
+ }
+ async function call(action,body){
+  if(!client)throw Error('Chưa kết nối Supabase.');
+  let res;
+  try{res=await fetch(PROJECT_URL.replace(/\/$/,'')+'/functions/v1/business-auth',{method:'POST',headers:{'Content-Type':'application/json',apikey:PUBLISHABLE_KEY},body:JSON.stringify({action,...body})});}
+  catch{throw Error('Không kết nối được hệ thống. Vui lòng thử lại.');}
+  let data;try{data=await res.json();}catch{throw Error('Máy chủ chưa sẵn sàng.');}
+  if(!res.ok)throw Error(data.message||'Không thể xử lý yêu cầu.');
+  return data;
+ }
+ async function refreshProfile(){
+  if(!client)return null;
+  const {data:{user},error}=await client.auth.getUser();
+  if(error||!user){profile=null;updateAccount();return null;}
+  const result=await client.from('business_profiles').select('tax_id,company').eq('user_id',user.id).maybeSingle();
+  if(result.error||!result.data){profile=null;updateAccount();return null;}
+  profile=result.data;updateAccount();return profile;
+ }
+ async function login(tax_id,password){
+  const tokens=await call('login',{tax_id,password});
+  const result=await client.auth.setSession(tokens);
+  if(result.error)throw Error('Phiên đăng nhập không hợp lệ.');
+  if(!await refreshProfile())throw Error('Không tìm thấy thông tin doanh nghiệp.');
+ }
+ function clearFolder(){generation++;$('folderContent').replaceChildren();if(folderDialog.open)folderDialog.close();}
+ function renderResources(rows){
+  const root=$('folderContent');root.replaceChildren();
+  if(!rows.length){root.textContent='Thư mục chưa có nội dung.';return;}
+  const list=document.createElement('div');list.className='private-resource-list';
+  rows.forEach(row=>{
+   const card=document.createElement('article');card.className='private-resource';
+   const title=document.createElement('strong');title.textContent=row.title;card.append(title);
+   if(row.description){const p=document.createElement('p');p.textContent=row.description;card.append(p);}
+   if(row.url){try{const u=new URL(row.url);if(u.protocol==='https:'){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=row.action_label||'Xem ngay';card.append(a);}}catch{}}
+   list.append(card);
+  });
+  root.append(list);
+ }
+ async function openFolder(name){
+  pending=name;
+  if(!await refreshProfile()){clearFolder();show('login');return;}
+  if(needsPassword){preparePassword('setup');return;}
+  pending=null;const request=++generation;
+  $('folderTitle').textContent=name;$('folderContent').textContent='Đang tải nội dung…';
+  if(!folderDialog.open)folderDialog.showModal();
+  const key=serviceKeys[name];
+  if(!key){$('folderContent').textContent='Không tìm thấy thư mục.';return;}
+  const {data,error}=await client.from('folder_resources').select('title,description,url,action_label').eq('folder_key',key).order('sort_order').order('id');
+  if(request!==generation)return;
+  if(error){$('folderContent').textContent='Không tải được nội dung. Vui lòng đăng nhập lại hoặc thử lại sau.';return;}
+  renderResources(data||[]);
+ }
+ function preparePassword(mode){passwordMode=mode;$('oldPasswordLabel').hidden=mode!=='change';$('passwordForm').elements.old_password.required=mode==='change';$('passwordForm').reset();show('password');}
+ async function afterLogin(){
+  authDialog.close();
+  const folder=pending;pending=null;
+  if(folder)await openFolder(folder);else show('account');
+ }
+ async function runForm(id,handler){
+  const f=$(id);
+  f.addEventListener('submit',async event=>{
+   event.preventDefault();
+   const submit=f.querySelector('.auth-submit');if(submit.disabled)return;
+   submit.disabled=true;notice('');
+   try{if(!configured)throw Error('Website chưa kết nối Supabase.');await handler(Object.fromEntries(new FormData(f)));}
+   catch(err){notice(err instanceof Error?err.message:'Có lỗi xảy ra.');}
+   finally{submit.disabled=false;}
+  });
+ }
+ document.querySelectorAll('[data-auth-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.authView)));
+ document.querySelectorAll('[data-folder]').forEach(b=>b.addEventListener('click',()=>openFolder(b.dataset.folder)));
+ $('dvcButton').addEventListener('click',()=>openFolder('Dịch vụ công quốc gia'));
+ $('accountButton').addEventListener('click',async()=>{if(await refreshProfile()){if(needsPassword)preparePassword('setup');else show('account');}else show('login');});
+ $('changePassword').addEventListener('click',()=>preparePassword('change'));
+ $('logoutButton').addEventListener('click',async()=>{
+  clearFolder();pending=null;
+  if(client){const {error}=await client.auth.signOut();if(error){notice('Chưa đăng xuất được. Vui lòng thử lại.');return;}}
+  profile=null;updateAccount();show('login','Bạn đã đăng xuất.');
+ });
+ runForm('loginForm',async data=>{await login(data.tax_id,data.password);$('loginForm').reset();if(needsPassword)preparePassword('setup');else await afterLogin();});
+ runForm('registerForm',async data=>{if(!data.consent)throw Error('Vui lòng xác nhận đồng ý.');const r=await call('register',data);$('registerForm').reset();show('login');notice(r.message,true);});
+ runForm('resetForm',async data=>{const r=await call('reset',data);$('resetForm').reset();show('login');notice(r.message,true);});
+ runForm('passwordForm',async data=>{
+  if(data.password!==data.confirm)throw Error('Hai mật khẩu chưa trùng nhau.');
+  if(data.password.length<12)throw Error('Mật khẩu cần ít nhất 12 ký tự.');
+  if(passwordMode==='change'){if(!profile)throw Error('Vui lòng đăng nhập lại.');await login(profile.tax_id,data.old_password);}
+  const {error}=await client.auth.updateUser({password:data.password});
+  if(error)throw Error('Không thể lưu mật khẩu. Vui lòng thử lại hoặc yêu cầu đường dẫn mới.');
+  $('passwordForm').reset();needsPassword=false;
+  const u=new URL(location.href);u.searchParams.delete('auth');u.hash='';history.replaceState(null,'',u);
+  await refreshProfile();show('account');notice('Đã lưu mật khẩu mới.',true);
+ });
+ folderDialog.addEventListener('close',()=>{generation++;$('folderContent').replaceChildren();});
+ if(client){
+  client.auth.onAuthStateChange((event)=>{
+   if(event==='SIGNED_OUT'){profile=null;updateAccount();clearFolder();}
+   if(event==='PASSWORD_RECOVERY'){needsPassword=true;setTimeout(async()=>{if(await refreshProfile())preparePassword('recover');},0);}
+  });
+  (async()=>{
+   if(await refreshProfile() && needsPassword)preparePassword(routeMode==='recover'?'recover':'setup');
+   else if(needsPassword)show('login','Liên kết email đã hết hạn hoặc không hợp lệ. Vui lòng đăng ký lại hoặc chọn Quên mật khẩu.');
+  })();
+ }
+ updateAccount();
+})();
+</script>
+</body>
+</html>
